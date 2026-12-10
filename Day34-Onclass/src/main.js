@@ -23,7 +23,19 @@ const routes = [
   {
     path: "/products",
     render: () => {
-      return "Trang sản phẩm";
+      return `
+        <div>
+          <h1>Trang sản phẩm</h1>
+          <ul>
+            <li>
+              <a href="/products/1">Iphone Due</a>
+            </li>
+            <li>
+              <a href="/products/2">Macbook Air</a>
+            </li>
+          </ul>
+        </div>
+      `;
     },
   },
 
@@ -64,13 +76,17 @@ function router(root, routes) {
     const params = {};
     const routeParts = route.path.split("/").filter(Boolean);
     const currentPathParts = currentPath.split("/").filter(Boolean);
+
     for (let i = 0; i < routeParts.length; i++) {
       if (routeParts[i].startsWith(":")) {
         params[routeParts[i].slice(1)] = currentPathParts[i];
       }
     }
+
     const content = route.render(params);
     root.innerHTML = layouts(content);
+  } else {
+    root.innerHTML = layouts("404 Not Found");
   }
 }
 
