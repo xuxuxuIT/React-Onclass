@@ -2,6 +2,7 @@ import "./App.css";
 import UserContext from "./Components/UserContext";
 import Header from "./Components/Header";
 import Counter from "./Components/Counter";
+import UseRef from "./Components/UseRef";
 function App() {
   const userName = "Linh";
   return (
@@ -10,6 +11,8 @@ function App() {
       <UserContext.Provider value={userName}>
         <Header />
       </UserContext.Provider>
+
+      <UseRef />
     </>
   );
 }
