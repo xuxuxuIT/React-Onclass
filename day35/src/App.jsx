@@ -4,6 +4,7 @@ import Header from "./Components/Header";
 import Counter from "./Components/Counter";
 import UseRef from "./Components/UseRef";
 import RefComponent from "./Components/RefComponent";
+import Login from "./Components/Login";
 function App() {
   const userName = "Linh";
   return (
@@ -15,6 +16,7 @@ function App() {
 
       <UseRef />
       <RefComponent />
+      <Login />
     </>
   );
 }

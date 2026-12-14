@@ -1,14 +1,24 @@
-import { useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 export default function RefComponent() {
-  const inputRef = useRef(null);
+  const ref = useRef(0);
+  let number = 0;
+  const [count, setCount] = useState(0);
 
-  useEffect(() => {
-    inputRef.current.focus();
-  }, []);
   return (
     <>
-      <h1>Login</h1>
-      <input ref={inputRef} type="text" placeholder="Enter email..." />
+      <div>
+        <button
+          onClick={() => {
+            setCount(count + 1);
+            number++;
+            ref.current++;
+            console.log(number);
+            console.log(ref.current);
+          }}
+        >
+          Increment {count}
+        </button>
+      </div>
     </>
   );
 }
