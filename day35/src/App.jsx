@@ -3,6 +3,7 @@ import UserContext from "./Components/UserContext";
 import Header from "./Components/Header";
 import Counter from "./Components/Counter";
 import UseRef from "./Components/UseRef";
+import RefComponent from "./Components/RefComponent";
 function App() {
   const userName = "Linh";
   return (
@@ -13,6 +14,7 @@ function App() {
       </UserContext.Provider>
 
       <UseRef />
+      <RefComponent />
     </>
   );
 }
