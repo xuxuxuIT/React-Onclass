@@ -1,24 +1,29 @@
-import useFetch from "./hooks/useFetch";
+import { useState } from "react";
+import useTodo from "./hooks/useTodo";
 
 function App() {
-  const {
-    data: users,
-    loading,
-    error,
-  } = useFetch("https://jsonplaceholder.typicode.com/users");
+  const [input, setInput] = useState("");
 
-  if (loading) return <h2>Loading...</h2>;
+  const { todos, addTodo, deleteTodo } = useTodo();
 
-  if (error) return <h2>Error: {error}</h2>;
+  const handleAdd = () => {
+    if (!input.trim()) return;
+
+    addTodo(input);
+    setInput("");
+  };
 
   return (
     <div>
-      <h1>User List</h1>
+      <input value={input} onChange={(e) => setInput(e.target.value)} />
 
-      {users.map((user) => (
-        <div key={user.id}>
-          <h3>{user.name}</h3>
-          <p>{user.email}</p>
+      <button onClick={handleAdd}>Add</button>
+
+      {todos.map((todo) => (
+        <div key={todo.id}>
+          {todo.title}
+
+          <button onClick={() => deleteTodo(todo.id)}>Delete</button>
         </div>
       ))}
     </div>
