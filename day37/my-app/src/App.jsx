@@ -1,17 +1,18 @@
-import "./App.css";
-import { useTheme } from "./store/store";
+import { useCounterStore } from "./store/CounterStore";
 
 function App() {
-  const theme = useTheme((state) => state.theme);
-  const toggleTheme = useTheme((state) => state.toggleTheme);
+  const count = useCounterStore((state) => state.count);
+  const increase = useCounterStore((state) => state.increase);
+  const decrease = useCounterStore((state) => state.decrease);
+  const reset = useCounterStore((state) => state.reset);
 
   return (
     <div>
-      <h1>My Theme App</h1>
+      <h1>Count: {count}</h1>
 
-      <h2>Current theme: {theme}</h2>
-
-      <button onClick={toggleTheme}>Toggle theme</button>
+      <button onClick={increase}>Increase</button>
+      <button onClick={decrease}>Decrease</button>
+      <button onClick={reset}>Reset</button>
     </div>
   );
 }
