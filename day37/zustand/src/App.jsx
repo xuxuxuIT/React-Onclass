@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import useStore from "./store";
 
 function App() {
@@ -6,8 +6,19 @@ function App() {
   const countStore = useStore((state) => state.count);
   const increment = useStore((state) => state.increment);
   const decrement = useStore((state) => state.decrement);
+  const fetch = useStore((state) => state.fetch);
 
   const [inputCount, setInputCount] = useState(1);
+
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users/1")
+      .then((data) => {
+        console.log(data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }, []);
 
   const handleChangeCount = useCallback((e) => {
     setInputCount(() => parseInt(e.target.value));
