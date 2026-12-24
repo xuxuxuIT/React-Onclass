@@ -1,55 +1,25 @@
-import { useState, useCallback, useEffect } from "react";
 import useStore from "./store";
 
 function App() {
-  //lay ra cac ham ben store
-  const countStore = useStore((state) => state.count);
-  const increment = useStore((state) => state.increment);
-  const decrement = useStore((state) => state.decrement);
-  const fetch = useStore((state) => state.fetch);
-
-  const [inputCount, setInputCount] = useState(1);
-
-  useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users/1")
-      .then((data) => {
-        console.log(data);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  }, []);
-
-  const handleChangeCount = useCallback((e) => {
-    setInputCount(() => parseInt(e.target.value));
-  }, []);
-  // const [countState, setCountState] = useState(0);
-
-  const handleIncreaseCount = useCallback(() => {
-    setInputCount((prevState) => {
-      increment(prevState);
-      return prevState;
-    });
-  }, []);
-
-  const handleDecreaseCount = useCallback(() => {
-    setInputCount((prevState) => {
-      decrement(prevState);
-      return prevState;
-    });
-  }, []);
+  const users = useStore((state) => state.users);
+  const loading = useStore((state) => state.loading);
+  const error = useStore((state) => state.error);
+  const fetchUsers = useStore((state) => state.fetchUsers);
 
   return (
-    <>
-      <h1>Counter</h1>
-      <p>{`Count: ${countStore}`}</p>
-      <input type="number" value={inputCount} onChange={handleChangeCount} />
-      <button onClick={handleIncreaseCount}>Increment</button>
-      <button onClick={handleDecreaseCount}>Decrement</button>
+    <div>
+      <h1>List Users</h1>
+      <button onClick={fetchUsers}>Get data</button>
+      {loading && <p>Getting data...</p>}
+      {error && <p>{error}</p>}
 
-      {/* <button onClick={handleIncreaseCount}>Increase</button>
-      <button onClick={handleDecreaseCount}>Decrease</button> */}
-    </>
+      {users.map((user) => (
+        <div key={user.id}>
+          {user.name} - {user.email}
+        </div>
+      ))}
+    </div>
   );
 }
+
 export default App;
