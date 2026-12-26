@@ -1,19 +1,11 @@
-import Header from "./components/Header";
-import ProductList from "./components/ProductList";
-import Sidebar from "./components/Sidebar";
+import OrderList from "./components/OrderList";
 
 function App() {
   return (
     <div>
-      <Header />
+      <h1>My E-commerce Dashboard</h1>
 
-      <div style={{ display: "flex", gap: "40px" }}>
-        <main>
-          <ProductList />
-        </main>
-
-        <Sidebar />
-      </div>
+      <OrderList />
     </div>
   );
 }
